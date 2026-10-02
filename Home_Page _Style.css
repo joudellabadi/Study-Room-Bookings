@@ -12,14 +12,15 @@ header {
 }
 
 header img {
-    width: 80px;
+    width: 250px;
+    height: 150px;
 }
 
 header h1 {
     margin: 10px 0;
 }
 nav {
-    background-color: #333;
+    background-color: #12a460;
     text-align: center;
     padding: 15px;
 }
