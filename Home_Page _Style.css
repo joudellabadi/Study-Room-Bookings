@@ -67,3 +67,37 @@ nav a:hover {
 .hero a:hover {
     background-color: #104d39;
 }
+
+/* How It Works section */
+.how-it-works {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: white;
+}
+
+.how-it-works h2 {
+    color: #176b50;
+    margin-bottom: 25px;
+}
+
+/* Each step box */
+.step {
+    display: inline-block;
+    vertical-align: top;
+    width: 250px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 10px;
+    padding: 20px;
+    background-color: #eaf2ef;
+    border-radius: 8px;
+}
+
+.step h3 {
+    color: #176b50;
+}
+
+.step p {
+    color: #333;
+    line-height: 1.6;
+}
