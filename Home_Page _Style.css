@@ -66,6 +66,7 @@ nav a:hover {
 
 .hero a:hover {
     background-color: #104d39;
+    text-decoration: underline;
 }
 
 /* How It Works section */
@@ -174,3 +175,26 @@ nav a:hover {
     color: #333;
     line-height: 1.6;
 }
+
+/* Footer */
+footer {
+    background-color: #176b50;
+    color: white;
+    text-align: center;
+    padding: 25px 20px;
+}
+
+footer h3 {
+    margin: 0 0 15px;
+}
+
+footer p {
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
