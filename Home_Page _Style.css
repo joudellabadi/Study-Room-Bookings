@@ -140,3 +140,37 @@ nav a:hover {
     color: #333;
     line-height: 1.6;
 }
+
+/* Why Use Our System Section */
+.benefits{
+    text-align: center;
+    padding: 40px 20px;
+    background-color: white;
+}
+
+.benefits h2 {
+    color: #176b50;
+    margin-bottom: 25px;
+}
+
+/* Each benefit box */
+.benefit-box {
+    display: inline-block;
+    vertical-align: top;
+    width: 250px;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 10px;
+    padding: 20px;
+    background-color: #eaf2ef;
+    border-radius: 8px;
+}
+
+.benefit-box h3 {
+    color: #176b50;
+}
+
+.benefit-box p {
+    color: #333;
+    line-height: 1.6;
+}
