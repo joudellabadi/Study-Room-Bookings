@@ -1,0 +1,35 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-image: url("Home_Page _Background.jpg");
+    background-size: cover;
+    color: #333;
+}
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+header img {
+    width: 80px;
+}
+
+header h1 {
+    margin: 10px 0;
+}
+nav {
+    background-color: #333;
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
