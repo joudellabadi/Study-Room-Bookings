@@ -1,0 +1,90 @@
+```html
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="Home_Page _Style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <img src="KFU Logo.png" alt="University Logo">
+
+        <h1>Study Room Booking System</h1>
+    </header>
+
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Study Rooms</a>
+        <a href="booking.html">Book a Room</a>
+        <a href="mybookings.html">My Bookings</a>
+    </nav>
+
+
+    <!-- My Bookings Section -->
+    <section class="bookings">
+
+        <h2>My Bookings</h2>
+
+        <table>
+
+            <tr>
+                <th>Booking ID</th>
+                <th>Study Room</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>001</td>
+                <td>Room 101</td>
+                <td>02/10/2026</td>
+                <td>10:00 AM - 12:00 PM</td>
+                <td>Confirmed</td>
+            </tr>
+
+            <tr>
+                <td>002</td>
+                <td>Room 102</td>
+                <td>04/10/2026</td>
+                <td>12:00 PM - 2:00 PM</td>
+                <td>Confirmed</td>
+            </tr>
+
+            <tr>
+                <td>003</td>
+                <td>Room 103</td>
+                <td>06/10/2026</td>
+                <td>2:00 PM - 4:00 PM</td>
+                <td>Pending</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <h3>Study Room Booking System</h3>
+
+        <p>King Faisal University</p>
+
+        <p>Contact: Study Room Booking Support</p>
+
+        <p>&copy; 2026 Study Room Booking System. All rights reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>
+```
