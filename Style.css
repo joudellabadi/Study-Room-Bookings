@@ -103,6 +103,30 @@ nav a:hover {
     line-height: 1.6;
 }
 
+/* More Information Button */
+.info-button {
+    background-color: #176b50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.info-button:hover {
+    background-color: #104d39;
+}
+
+/* Additional Information */
+.extra-info {
+    display: none; /* Hidden by default */
+    background-color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
 /* Quick Room Information section */
 .room-info {
     text-align: center;
