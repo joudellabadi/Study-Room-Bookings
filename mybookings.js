@@ -41,4 +41,4 @@ bookingsTable.addEventListener("click", function(event) {
     }
 });
 
-});
+
