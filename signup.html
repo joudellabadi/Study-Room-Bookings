@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Study Room Booking System</title>
+    <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+    
+    <header>
+        <img src="KFU Logo.png" alt="University Logo">
+        <h1>Study Room Booking System</h1>
+    </header>
+
+    
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="Study Rooms.html">Study Rooms</a>
+        <a href="booking.html">Book a Room</a>
+        <a href="mybookings.html">My Bookings</a>
+        <a href="Login.html">Login</a>
+        <a href="Signup.html">Sign Up</a>
+    </nav>
+
+    
+    <main class="form-container">
+        <h2>Create Student Account</h2>
+        <div id="signupSuccess" class="success-banner">Account created successfully!</div>
+
+        <form id="signupForm" novalidate>
+            <div class="form-group">
+                <label for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" placeholder="e.g. Nibras Alnaser">
+                <span class="error-message" id="fullNameError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID *</label>
+                <input type="text" id="studentId" name="studentId" placeholder="9-digit Student ID (e.g. 223000123)">
+                <span class="error-message" id="studentIdError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="signupEmail">Email Address *</label>
+                <input type="email" id="signupEmail" name="email" placeholder="example@kfu.edu.sa">
+                <span class="error-message" id="signupEmailError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="05XXXXXXXX">
+                <span class="error-message" id="phoneError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="signupPassword">Password *</label>
+                <input type="password" id="signupPassword" name="password" placeholder="Min 8 chars, uppercase, lowercase & number">
+                <span class="error-message" id="signupPasswordError"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password *</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password">
+                <span class="error-message" id="confirmPasswordError"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+
+        <p>
+            Already have an account? <a href="Login.html">Login here</a>
+        </p>
+    </main>
+
+    
+    <footer>
+        <hr>
+        <h3>Study Room Booking System</h3>
+        <p>King Faisal University</p>
+        <p>Contact: Study Room Booking Support</p>
+        <p>&copy; 2026 Study Room Booking System. All rights reserved.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+</html>
