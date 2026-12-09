@@ -1,4 +1,3 @@
-
 CREATE DATABASE IF NOT EXISTS study_room_booking;
 
 USE study_room_booking;
