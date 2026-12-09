@@ -279,6 +279,190 @@ nav a:hover {
         background-color: #104d39;
     }
 
+/* Study Rooms page */
+.rooms-section {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: white;
+}
+
+.rooms-section h2 {
+    color: #176b50;
+    margin-bottom: 15px;
+}
+
+.rooms-section select,
+.rooms-section input[type="text"] {
+    padding: 8px;
+    margin: 0 8px 20px;
+}
+
+.rooms-table {
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background-color: #eaf2ef;
+}
+
+.rooms-table th,
+.rooms-table td {
+    border: 1px solid #176b50;
+    padding: 12px;
+    text-align: center;
+}
+
+.rooms-table th {
+    background-color: #176b50;
+    color: white;
+}
+
+.status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.status.available {
+    background-color: #d4edda;
+    color: #176b50;
+}
+
+.status.unavailable {
+    background-color: #f8d7da;
+    color: #a12622;
+}
+
+.btn-book {
+    display: inline-block;
+    background-color: #176b50;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.btn-book:hover {
+    background-color: #104d39;
+}
+
+.btn-disabled {
+    background-color: #ccc;
+    color: #666;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: not-allowed;
+}
+
+/* ID selector (form feedback message on the booking page) */
+#form-message {
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+/* Booking form buttons */
+.form-section button {
+    background-color: #176b50;
+    color: white;
+    border: none;
+    margin-top: 20px;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.form-section button:hover {
+    background-color: #104d39;
+}
+
+.form-section button[type="reset"] {
+    background-color: #777;
+}
+
+/* My Bookings cancel button */
+.cancel-btn {
+    background-color: #a12622;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.cancel-btn:hover {
+    background-color: #7d1c19;
+}
+
+/* Login / Sign up pages */
+.form-container {
+    width: 420px;
+    max-width: 90%;
+    margin: 40px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.form-container h2 {
+    color: #176b50;
+}
+
+.form-group {
+    text-align: left;
+    margin-top: 15px;
+}
+
+.form-group label {
+    display: block;
+    color: #176b50;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    box-sizing: border-box;
+}
+
+.form-group input.invalid {
+    border: 2px solid #c0392b;
+}
+
+.error-message {
+    display: block;
+    color: #c0392b;
+    font-size: 14px;
+    min-height: 18px;
+    margin-top: 4px;
+}
+
+.success-banner {
+    display: none;            
+    background-color: #d4edda;
+    color: #176b50;
+    padding: 12px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.btn-submit {
+    background-color: #176b50;
+    color: white;
+    border: none;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.btn-submit:hover {
+    background-color: #104d39;
+}
+   
+
 /* Footer */
 footer {
     background-color: #176b50;
@@ -300,4 +484,3 @@ footer a {
     color: white;
     text-decoration: none;
 }
-
