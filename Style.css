@@ -230,18 +230,18 @@ nav a:hover {
         color: white;
     }
 
-    .form-section {
+    .booking {
         text-align: center;
         padding: 40px 20px;
         background-color: #eaf2ef;
     }
 
-    .form-section h2 {
+    .booking h2 {
         color: #176b50;
         margin-bottom: 25px;
     }
 
-    .form-section form {
+    .booking form {
         width: 400px;
         max-width: 90%;
         margin: auto;
@@ -250,7 +250,7 @@ nav a:hover {
         border-radius: 8px;
     }
 
-    .form-section label {
+    .booking label {
         display: block;
         text-align: left;
         margin-top: 12px;
@@ -258,15 +258,15 @@ nav a:hover {
         font-weight: bold;
     }
 
-    .form-section input,
-    .form-section select {
+    .booking input,
+    .booking select {
         width: 100%;
         padding: 10px;
         margin-top: 5px;
         box-sizing: border-box;
     }
 
-    .form-section input[type="submit"] {
+    .booking input[type="submit"] {
         background-color: #176b50;
         color: white;
         border: none;
@@ -275,7 +275,7 @@ nav a:hover {
         cursor: pointer;
     }
 
-    .form-section input[type="submit"]:hover {
+    .booking input[type="submit"]:hover {
         background-color: #104d39;
     }
 
