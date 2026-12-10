@@ -1,79 +1,132 @@
+const form = document.getElementById("bookingForm");
+const message = document.getElementById("form-message");
 
-var form = document.getElementById("bookingForm");
-var message = document.getElementById("form-message");
+function checkBooking(submitBooking) {
 
+    let room = document.getElementById("room").value;
+    let date = document.getElementById("date").value;
+    let start = document.getElementById("start-time").value;
+    let end = document.getElementById("end-time").value;
+    let students = document.getElementById("students").value;
+
+    let errors = [];
+
+    let today = new Date();
+
+    let currentDate = today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+    if (room === "") {
+        errors.push("Please select a room.");
+    }
+
+    if (date === "" || date < currentDate) {
+        errors.push("Please select a valid date.");
+    }
+
+    if (start === "" || end === "") {
+        errors.push("Please enter start and end time.");
+    } else if (end <= start) {
+        errors.push("End time must be after start time.");
+    }
+
+    if (students === "" ||
+        !Number.isInteger(Number(students)) ||
+        students < 1 || students > 10) {
+
+        errors.push("Number of students must be between 1 and 10.");
+    }
+
+    if (errors.length > 0) {
+
+        message.style.color = "red";
+        message.textContent = errors.join(" ");
+
+        return;
+    }
+
+    let url = "check_availability.php?room=" + room +
+              "&date=" + date +
+              "&start=" + start +
+              "&end=" + end +
+              "&students=" + students;
+
+    fetch(url)
+
+    .then(function(response) {
+
+        if (!response.ok) {
+            throw new Error("Request failed");
+        }
+
+        return response.text();
+    })
+
+    .then(function(result) {
+
+        if (document.getElementById("room").value !== room ||
+            document.getElementById("date").value !== date ||
+            document.getElementById("start-time").value !== start ||
+            document.getElementById("end-time").value !== end ||
+            document.getElementById("students").value !== students) {
+
+            return;
+        }
+
+        if (result.trim() === "Available") {
+
+            message.style.color = "green";
+            message.textContent = "Room is available!";
+
+            if (submitBooking) {
+                form.submit();
+            }
+
+        } else {
+
+            message.style.color = "red";
+            message.textContent = result;
+        }
+    })
+
+    .catch(function() {
+
+        message.style.color = "red";
+        message.textContent = "Unable to check availability.";
+
+    });
+}
+
+// Check before submitting
 form.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    var name = document.getElementById("name").value.trim();
-    var studentId = document.getElementById("student-id").value;
-    var room = document.getElementById("room").value;
-    var date = document.getElementById("date").value;
-    var startTime = document.getElementById("start-time").value;
-    var endTime = document.getElementById("end-time").value;
-    var students = document.getElementById("students").value;
-
-    var errors = [];
-
-    if (name === "") {
-        errors.push("Student Name is required.");
-    }
-    else if (!/^[A-Za-z][A-Za-z\s'-]*$/.test(name)) {
-        errors.push("Please enter a valid name.");
-    }
-
-    if (studentId === "") {
-        errors.push("Student ID is required.");
-    }
-    else if (!/^[0-9]+$/.test(studentId)) {
-        errors.push("Student ID must contain numbers only.");
-    }
-
-    if (room === "") {
-        errors.push("Please select a study room.");
-    }
-
-    var today = new Date();
-    var year = today.getFullYear();
-    var month = String(today.getMonth() + 1).padStart(2, "0");
-    var day = String(today.getDate()).padStart(2, "0");
-    var currentDate = year + "-" + month + "-" + day;
-
-    if (date === "") {
-        errors.push("Booking Date is required.");
-    }
-    else if (date < currentDate) {
-        errors.push("Booking Date cannot be in the past.");
-    }
-
-    if (startTime === "") {
-        errors.push("Start Time is required.");
-    }
-
-    if (endTime === "") {
-        errors.push("End Time is required.");
-    }
-    else if (startTime !== "" && endTime <= startTime) {
-        errors.push("End Time must be after Start Time.");
-    }
-
-    if (students === "") {
-        errors.push("Number of Students is required.");
-    }
-    else if (!Number.isInteger(Number(students)) ||
-             Number(students) < 1 || Number(students) > 10) {
-        errors.push("Number of Students must be between 1 and 10.");
-    }
-
-    if (errors.length > 0) {
-        message.style.color = "red";
-        message.textContent = errors.join(" ");
-    }
-    else {
-        message.style.color = "green";
-        message.textContent = "All information is valid!";
-    }
-
+    checkBooking(true);
 });
 
+// Check availability when fields change
+form.addEventListener("change", function() {
+
+    let room = document.getElementById("room").value;
+    let date = document.getElementById("date").value;
+    let start = document.getElementById("start-time").value;
+    let end = document.getElementById("end-time").value;
+    let students = document.getElementById("students").value;
+
+    if (room && date && start && end && students) {
+
+        checkBooking(false);
+
+    } else {
+
+        message.textContent = "";
+    }
+});
+
+// Clear messages
+form.addEventListener("reset", function() {
+
+    message.textContent = "";
+});
