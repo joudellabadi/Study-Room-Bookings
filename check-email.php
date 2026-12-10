@@ -2,7 +2,7 @@
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/config.php';
 
-$email = trim($_POST['email'] ?? $_GET['email'] ?? '');
+$email = trim($_POST['Email'] ?? $_POST['email'] ?? $_GET['Email'] ?? $_GET['email'] ?? '');
 
 if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo json_encode([
@@ -13,8 +13,8 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 try {
-    $stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
-    $stmt->execute([':email' => $email]);
+    $stmt = $pdo->prepare('SELECT UserID FROM Users WHERE Email = :Email LIMIT 1');
+    $stmt->execute([':Email' => $email]);
     $exists = (bool) $stmt->fetchColumn();
 
     if ($exists) {
@@ -35,5 +35,3 @@ try {
         'message' => 'Unable to verify email right now.'
     ]);
 }
-
-
