@@ -3,24 +3,24 @@ require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/includes/session.php';
 
 $errors = [];
-$fullName = '';
-$studentId = '';
+$full_name = '';
+$student_id = '';
 $email = '';
 $phone = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $fullName = trim($_POST['full_name'] ?? '');
-    $studentId = trim($_POST['student_id'] ?? '');
+    $full_name = trim($_POST['full_name'] ?? '');
+    $student_id = trim($_POST['student_id'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $phone = trim($_POST['phone'] ?? '');
     $password = $_POST['password'] ?? '';
-    $confirmPassword = $_POST['confirm_password'] ?? '';
+    $confirm_password = $_POST['confirm_password'] ?? '';
 
-    if ($fullName === '' || !preg_match('/^[a-zA-Z\x{0600}-\x{06FF}\s]{3,50}$/u', $fullName)) {
+    if ($full_name === '' || !preg_match('/^[a-zA-Z\x{0600}-\x{06FF}\s]{3,50}$/u', $full_name)) {
         $errors[] = 'Full name must be between 3 and 50 letters.';
     }
 
-    if (!preg_match('/^\d{9}$/', $studentId)) {
+    if (!preg_match('/^\d{9}$/', $student_id)) {
         $errors[] = 'Student ID must be exactly 9 digits.';
     }
 
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Password must be at least 8 characters with uppercase, lowercase, and a number.';
     }
 
-    if ($password !== $confirmPassword) {
+    if ($password !== $confirm_password) {
         $errors[] = 'Passwords do not match.';
     }
 
@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $checkStmt = $pdo->prepare('SELECT id FROM users WHERE email = :email OR student_id = :student_id LIMIT 1');
         $checkStmt->execute([
             ':email' => $email,
-            ':student_id' => $studentId
+            ':student_id' => $student_id
         ]);
 
         if ($checkStmt->fetch()) {
@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
         $insertStmt = $pdo->prepare('
             INSERT INTO users (full_name, student_id, email, phone, password_hash)
@@ -61,20 +61,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ');
 
         $insertStmt->execute([
-            ':full_name' => $fullName,
-            ':student_id' => $studentId,
+            ':full_name' => $full_name,
+            ':student_id' => $student_id,
             ':email' => $email,
             ':phone' => $phone,
-            ':password_hash' => $passwordHash
+            ':password_hash' => $password_hash
         ]);
 
         session_regenerate_id(true);
         $_SESSION['UserID'] = (int) $pdo->lastInsertId();
-        $_SESSION['user_name'] = $fullName;
-        $_SESSION['student_id'] = $studentId;
+        $_SESSION['user_name'] = $full_name;
+        $_SESSION['student_id'] = $student_id;
         $_SESSION['user_email'] = $email;
 
-        setMessage('Account created successfully. Welcome, ' . $fullName . '!');
+        setMessage('Account created successfully. Welcome, ' . $full_name . '!');
         header('Location: index.php');
         exit;
     }
@@ -83,8 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<section class="form-container">
+<section class="rooms-section">
     <h2>Create Student Account</h2>
+    <p>Register your student account details to book study rooms.</p>
 
     <?php if (!empty($errors)): ?>
         <div class="error-box" role="alert">
@@ -99,13 +100,13 @@ require_once __DIR__ . '/includes/header.php';
     <form id="signupForm" action="signup.php" method="POST" novalidate>
         <div class="form-group">
             <label for="full_name">Full Name *</label>
-            <input type="text" id="full_name" name="full_name" value="<?php echo htmlspecialchars($fullName, ENT_QUOTES, 'UTF-8'); ?>" required>
+            <input type="text" id="full_name" name="full_name" value="<?php echo htmlspecialchars($full_name, ENT_QUOTES, 'UTF-8'); ?>" required>
             <span class="error-message" id="fullNameError"></span>
         </div>
 
         <div class="form-group">
             <label for="student_id">Student ID *</label>
-            <input type="text" id="student_id" name="student_id" value="<?php echo htmlspecialchars($studentId, ENT_QUOTES, 'UTF-8'); ?>" required>
+            <input type="text" id="student_id" name="student_id" value="<?php echo htmlspecialchars($student_id, ENT_QUOTES, 'UTF-8'); ?>" required>
             <span class="error-message" id="studentIdError"></span>
         </div>
 
@@ -134,7 +135,7 @@ require_once __DIR__ . '/includes/header.php';
             <span class="error-message" id="confirmPasswordError"></span>
         </div>
 
-        <button type="submit" class="btn-submit">Create Account</button>
+        <button type="submit" class="btn-book">Create Account</button>
     </form>
 
     <p>Already have an account? <a href="login.php">Login here</a></p>
@@ -256,4 +257,4 @@ require_once __DIR__ . '/includes/header.php';
 </script>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
-
+      
