@@ -12,22 +12,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($Email === '' || !filter_var($Email, FILTER_VALIDATE_EMAIL) || $Password === '') {
         $errorMessage = 'Please enter a valid email address and password.';
     } else {
-        $stmt = $pdo->prepare('SELECT UserID, FullName, StudentID, Email, PasswordHash FROM Users WHERE Email = :Email LIMIT 1');
-        $stmt->execute([':Email' => $Email]);
-        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+        $stmt = $conn->prepare('SELECT UserID, FullName, StudentID, Email, PasswordHash FROM Users WHERE Email = ? LIMIT 1');
+        if ($stmt) {
+            $stmt->bind_param('s', $Email);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $user = $result ? $result->fetch_assoc() : null;
+            $stmt->close();
 
-        if ($user && password_verify($Password, $user['PasswordHash'])) {
-            session_regenerate_id(true);
-            $_SESSION['UserID'] = (int) $user['UserID'];
-            $_SESSION['FullName'] = $user['FullName'];
-            $_SESSION['StudentID'] = $user['StudentID'];
-            $_SESSION['Email'] = $user['Email'];
+            if ($user && password_verify($Password, $user['PasswordHash'])) {
+                session_regenerate_id(true);
+                $_SESSION['UserID'] = (int) $user['UserID'];
+                $_SESSION['FullName'] = $user['FullName'];
+                $_SESSION['StudentID'] = $user['StudentID'];
+                $_SESSION['Email'] = $user['Email'];
 
-            setMessage('Welcome back, ' . $user['FullName'] . '!');
-            header('Location: index.php');
-            exit;
+                setMessage('Welcome back, ' . $user['FullName'] . '!');
+                header('Location: index.php');
+                exit;
+            } else {
+                $errorMessage = 'Invalid email or password.';
+            }
         } else {
-            $errorMessage = 'Invalid email or password.';
+            $errorMessage = 'Database error while signing in.';
         }
     }
 }
