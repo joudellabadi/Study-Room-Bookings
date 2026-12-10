@@ -52,7 +52,7 @@ if ($statusFilter === 'all') {
 $stmt->execute();
 $result = $stmt->get_result();
 
-require_once DIR . '/includes/header.php';
+require_once __DIR__ . "/includes/header.php";
 
 ?>
 
