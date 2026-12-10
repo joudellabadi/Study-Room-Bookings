@@ -48,16 +48,16 @@ CREATE TABLE IF NOT EXISTS Bookings (
 INSERT INTO Users
 (FullName, StudentID, Email, PasswordHash)
 VALUES
-('Student One', 'S10001', 'student1@example.com', 'Demo123'),
-('Student Two', 'S10002', 'student2@example.com', 'Demo123'),
-('Student Three', 'S10003', 'student3@example.com', 'Demo123'),
-('Student Four', 'S10004', 'student4@example.com', 'Demo123'),
-('Student Five', 'S10005', 'student5@example.com', 'Demo123'),
-('Student Six', 'S10006', 'student6@example.com', 'Demo123'),
-('Student Seven', 'S10007', 'student7@example.com', 'Demo123'),
-('Student Eight', 'S10008', 'student8@example.com', 'Demo123'),
-('Student Nine', 'S10009', 'student9@example.com', 'Demo123'),
-('Student Ten', 'S10010', 'student10@example.com', 'Demo123');
+('Student One', 'S10001', 'student1@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Two', 'S10002', 'student2@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Three', 'S10003', 'student3@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Four', 'S10004', 'student4@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Five', 'S10005', 'student5@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Six', 'S10006', 'student6@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Seven', 'S10007', 'student7@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Eight', 'S10008', 'student8@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Nine', 'S10009', 'student9@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS'),
+('Student Ten', 'S10010', 'student10@example.com', '$2y$12$iBIgTGuMHjfoUQXBw0ad/OoBquKHTq/PVT9pjXz6ylURrK2o1MqBS');
 
 -- Sample rooms
 INSERT INTO Rooms
