@@ -35,41 +35,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $checkStmt = $pdo->prepare('SELECT UserID FROM Users WHERE Email = :Email OR StudentID = :StudentID LIMIT 1');
-        $checkStmt->execute([
-            ':Email' => $Email,
-            ':StudentID' => $StudentID
-        ]);
+        $checkStmt = $conn->prepare('SELECT UserID FROM Users WHERE Email = ? OR StudentID = ? LIMIT 1');
+        if ($checkStmt) {
+            $checkStmt->bind_param('ss', $Email, $StudentID);
+            $checkStmt->execute();
+            $checkStmt->store_result();
 
-        if ($checkStmt->fetch()) {
-            $errors[] = 'An account with this email or Student ID already exists.';
+            if ($checkStmt->num_rows > 0) {
+                $errors[] = 'An account with this email or Student ID already exists.';
+            }
+            $checkStmt->close();
+        } else {
+            $errors[] = 'Database error while checking existing account.';
         }
     }
 
     if (empty($errors)) {
         $PasswordHash = password_hash($Password, PASSWORD_DEFAULT);
 
-        $insertStmt = $pdo->prepare('
+        $insertStmt = $conn->prepare('
             INSERT INTO Users (FullName, StudentID, Email, PasswordHash)
-            VALUES (:FullName, :StudentID, :Email, :PasswordHash)
+            VALUES (?, ?, ?, ?)
         ');
 
-        $insertStmt->execute([
-            ':FullName' => $FullName,
-            ':StudentID' => $StudentID,
-            ':Email' => $Email,
-            ':PasswordHash' => $PasswordHash
-        ]);
+        if ($insertStmt) {
+            $insertStmt->bind_param('ssss', $FullName, $StudentID, $Email, $PasswordHash);
 
-        session_regenerate_id(true);
-        $_SESSION['UserID'] = (int) $pdo->lastInsertId();
-        $_SESSION['FullName'] = $FullName;
-        $_SESSION['StudentID'] = $StudentID;
-        $_SESSION['Email'] = $Email;
+            if ($insertStmt->execute()) {
+                $newUserId = (int) $conn->insert_id;
+                $insertStmt->close();
 
-        setMessage('Account created successfully. Welcome, ' . $FullName . '!');
-        header('Location: index.php');
-        exit;
+                session_regenerate_id(true);
+                $_SESSION['UserID'] = $newUserId;
+                $_SESSION['FullName'] = $FullName;
+                $_SESSION['StudentID'] = $StudentID;
+                $_SESSION['Email'] = $Email;
+
+                setMessage('Account created successfully. Welcome, ' . $FullName . '!');
+                header('Location: index.php');
+                exit;
+            } else {
+                $errors[] = 'Could not create account. Please try again.';
+                $insertStmt->close();
+            }
+        } else {
+            $errors[] = 'Database error while creating account.';
+        }
     }
 }
 
