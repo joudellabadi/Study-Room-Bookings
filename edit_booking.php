@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . '/config.php';
-require_once'/config.. '/includes/session.php';
+require_once __DIR__. '/includes/session.php';
 
 if (!isLoggedIn()) {
     setMessage('Please log in first.');
@@ -44,7 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $endTime = $_POST['end_time'] ?? '';
     $students = filter_input(INPUT_POST, 'students', FILTER_VALIDATE_INT);
 
-    if (!$bookingDateUT_POST, 'students'!$endTimeuire_once __DIR__ $students < 1) {
+    if (empty($bookingDate) || empty($startTime) || empty($endTime)ingDate) || empty($startTim$students === null || $students < 1) {
+
         setMessage('Please enter valid booking details.');
     } elseif ($endTime <= $startTime) {
         setMessage('End time must be after start time.');
