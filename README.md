@@ -70,7 +70,7 @@ http://localhost/Study-Room-Bookings/
 =========================
 Demo Student Account:
 Email: student1@example.com
-Password: Demo123
+Password: Demo123!
 
 Note: The demo password is the same for all demo users.
 
