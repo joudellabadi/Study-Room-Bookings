@@ -78,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-require_onceate = $_P. '/includes/header.php';
+require_once __DIR__ . '/includes/header.php';
 ?>
 
 <h2>Edit Booking</h2>
