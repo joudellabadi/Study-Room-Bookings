@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 require_once __DIR__ . '/includes/header.php';
 ?>
-
+<section class="form-section">
 <h2>Edit Booking</h2>
 
 <form method="POST">
@@ -109,7 +109,7 @@ require_once __DIR__ . '/includes/header.php';
     <button type="submit">Update Booking</button>
 
 </form>
-
+</section>
 <a href="mybookings.php">Back to My Bookings</a>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
 
