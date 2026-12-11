@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $endTime = $_POST['end_time'] ?? '';
     $students = filter_input(INPUT_POST, 'students', FILTER_VALIDATE_INT);
 
-    if (empty($bookingDate) || empty($startTime) || empty($endTime)ingDate) || empty($startTim$students === null || $students < 1) {
+ if (empty($bookingDate) || empty($startTime) || empty($endTime) || $students === null || $students < 1)  {
 
         setMessage('Please enter valid booking details.');
     } elseif ($endTime <= $startTime) {
