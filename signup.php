@@ -14,20 +14,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $Password = $_POST['Password'] ?? '';
     $ConfirmPassword = $_POST['ConfirmPassword'] ?? '';
 
-    if ($FullName === '' || !preg_match('/^[a-zA-Z\x{0600}-\x{06FF}\s]{3,100}$/u', $FullName)) {
-        $errors[] = 'Full name must be between 3 and 100 letters.';
+    if ($FullName === '' || mb_strlen($FullName, 'UTF-8') < 2 || mb_strlen($FullName, 'UTF-8') > 100) {
+        $errors[] = 'Full name must be between 2 and 100 characters.';
     }
 
     if ($StudentID === '' || !preg_match('/^[A-Za-z0-9_-]{3,30}$/', $StudentID)) {
-        $errors[] = 'Student ID must be 3 to 30 characters (e.g., S10001).';
+        $errors[] = 'Student ID must be 3 to 30 letters or numbers (e.g., S10011 or 221000123).';
     }
 
-    if (!filter_var($Email, FILTER_VALIDATE_EMAIL)) {
+    if ($Email === '' || !filter_var($Email, FILTER_VALIDATE_EMAIL)) {
         $errors[] = 'Please enter a valid email address.';
     }
 
-    if (!preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/', $Password)) {
-        $errors[] = 'Password must be at least 8 characters with uppercase, lowercase, and a number.';
+    if (strlen($Password) < 6) {
+        $errors[] = 'Password must be at least 6 characters.';
     }
 
     if ($Password !== $ConfirmPassword) {
@@ -42,11 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $checkStmt->store_result();
 
             if ($checkStmt->num_rows > 0) {
-                $errors[] = 'An account with this email or Student ID already exists.';
+                $errors[] = 'An account with this Email or Student ID already exists.';
             }
             $checkStmt->close();
         } else {
-            $errors[] = 'Database error while checking existing account.';
+            $errors[] = 'Database error while checking existing account: ' . $conn->error;
         }
     }
 
@@ -75,11 +75,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 header('Location: index.php');
                 exit;
             } else {
-                $errors[] = 'Could not create account. Please try again.';
+                $errors[] = 'Could not create account: ' . $insertStmt->error;
                 $insertStmt->close();
             }
         } else {
-            $errors[] = 'Database error while creating account.';
+            $errors[] = 'Database error while preparing insert: ' . $conn->error;
         }
     }
 }
@@ -149,25 +149,22 @@ require_once __DIR__ . '/includes/header.php';
         const ConfirmPasswordInput = document.getElementById('ConfirmPassword');
         const liveStatus = document.getElementById('EmailLiveStatus');
 
-        let emailAvailable = true;
         let emailCheckTimer = null;
 
         const setError = (input, errorId, msg) => {
-            document.getElementById(errorId).textContent = msg;
+            const el = document.getElementById(errorId);
+            if (el) el.textContent = msg;
             input.classList.toggle('input-error', Boolean(msg));
         };
 
         const checkEmailAvailability = async () => {
             const val = EmailInput.value.trim();
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            liveStatus.textContent = '';
+            if (liveStatus) liveStatus.textContent = '';
 
-            if (!emailRegex.test(val)) {
-                emailAvailable = false;
-                return;
-            }
+            if (!emailRegex.test(val)) return;
 
-            liveStatus.textContent = 'Checking email availability...';
+            if (liveStatus) liveStatus.textContent = 'Checking email availability...';
 
             try {
                 const body = new URLSearchParams({ Email: val });
@@ -177,10 +174,9 @@ require_once __DIR__ . '/includes/header.php';
                     body: body.toString()
                 });
                 const data = await res.json();
-                emailAvailable = Boolean(data.available);
-                liveStatus.textContent = data.message || '';
+                if (liveStatus) liveStatus.textContent = data.message || '';
             } catch (err) {
-                liveStatus.textContent = 'Could not check email right now.';
+                if (liveStatus) liveStatus.textContent = '';
             }
         };
 
@@ -189,13 +185,12 @@ require_once __DIR__ . '/includes/header.php';
             emailCheckTimer = setTimeout(checkEmailAvailability, 350);
         });
 
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
+        form.addEventListener('submit', (e) => {
             let valid = true;
 
             const nameVal = FullNameInput.value.trim();
-            if (!/^[a-zA-Z\u0600-\u06FF\s]{3,100}$/.test(nameVal)) {
-                setError(FullNameInput, 'FullNameError', 'Full name must be 3 to 100 letters.');
+            if (nameVal.length < 2) {
+                setError(FullNameInput, 'FullNameError', 'Full name must be at least 2 characters.');
                 valid = false;
             } else {
                 setError(FullNameInput, 'FullNameError', '');
@@ -203,7 +198,7 @@ require_once __DIR__ . '/includes/header.php';
 
             const idVal = StudentIDInput.value.trim();
             if (!/^[A-Za-z0-9_-]{3,30}$/.test(idVal)) {
-                setError(StudentIDInput, 'StudentIDError', 'Student ID must be 3 to 30 characters.');
+                setError(StudentIDInput, 'StudentIDError', 'Student ID must be 3 to 30 letters or numbers.');
                 valid = false;
             } else {
                 setError(StudentIDInput, 'StudentIDError', '');
@@ -214,32 +209,26 @@ require_once __DIR__ . '/includes/header.php';
                 setError(EmailInput, 'EmailError', 'Please enter a valid email address.');
                 valid = false;
             } else {
-                await checkEmailAvailability();
-                if (!emailAvailable) {
-                    setError(EmailInput, 'EmailError', 'This email is not available.');
-                    valid = false;
-                } else {
-                    setError(EmailInput, 'EmailError', '');
-                }
+                setError(EmailInput, 'EmailError', '');
             }
 
             const passVal = PasswordInput.value;
-            if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(passVal)) {
-                setError(PasswordInput, 'PasswordError', 'Min 8 chars with uppercase, lowercase, and a number.');
+            if (passVal.length < 6) {
+                setError(PasswordInput, 'PasswordError', 'Password must be at least 6 characters.');
                 valid = false;
             } else {
                 setError(PasswordInput, 'PasswordError', '');
             }
 
-            if (ConfirmPasswordInput.value === '' || ConfirmPasswordInput.value !== passVal) {
+            if (ConfirmPasswordInput.value !== passVal) {
                 setError(ConfirmPasswordInput, 'ConfirmPasswordError', 'Passwords do not match.');
                 valid = false;
             } else {
                 setError(ConfirmPasswordInput, 'ConfirmPasswordError', '');
             }
 
-            if (valid) {
-                form.submit();
+            if (!valid) {
+                e.preventDefault();
             }
         });
     });
