@@ -1,7 +1,7 @@
 <?php
 
-require_once DIR . '/config.php';
-require_once DIR . '/includes/session.php';
+require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/session.php';
 
 // Check if user is logged in
 if (!isLoggedIn()) {
