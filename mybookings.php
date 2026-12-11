@@ -57,10 +57,11 @@ require_once __DIR__. "/includes/header.php";
 ?>
 
 
+<section class="my-bookings">
 
 <h2>My Bookings</h2>
 
-<form method="GET" action="mybookings.php">
+<form method="GET" action="mybookings.php" class="filter-form">
 
     <label for="status">Filter by Status:</label>
 
@@ -174,4 +175,5 @@ require_once __DIR__. "/includes/header.php";
     <?php endif; ?>
 
 </table>
+</section>
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
