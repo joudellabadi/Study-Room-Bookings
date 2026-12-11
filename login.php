@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $errorMessage = 'Invalid email or password.';
             }
         } else {
-            $errorMessage = 'Database error while signing in.';
+            $errorMessage = 'Database error while signing in: ' . $conn->error;
         }
     }
 }
@@ -78,12 +78,12 @@ require_once __DIR__ . '/includes/header.php';
         const PasswordInput = document.getElementById('Password');
 
         const setError = (input, errorId, msg) => {
-            document.getElementById(errorId).textContent = msg;
+            const el = document.getElementById(errorId);
+            if (el) el.textContent = msg;
             input.classList.toggle('input-error', Boolean(msg));
         };
 
         form.addEventListener('submit', (e) => {
-            e.preventDefault();
             let valid = true;
 
             const emailVal = EmailInput.value.trim();
@@ -94,15 +94,15 @@ require_once __DIR__ . '/includes/header.php';
                 setError(EmailInput, 'LoginEmailError', '');
             }
 
-            if (PasswordInput.value.length < 8) {
-                setError(PasswordInput, 'LoginPasswordError', 'Password must be at least 8 characters.');
+            if (PasswordInput.value.length < 6) {
+                setError(PasswordInput, 'LoginPasswordError', 'Password must be at least 6 characters.');
                 valid = false;
             } else {
                 setError(PasswordInput, 'LoginPasswordError', '');
             }
 
-            if (valid) {
-                form.submit();
+            if (!valid) {
+                e.preventDefault();
             }
         });
     });
