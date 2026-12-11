@@ -12,6 +12,15 @@ if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
+if (!isset($conn) || !($conn instanceof mysqli) || $conn->connect_error) {
+    http_response_code(500);
+    echo json_encode([
+        'available' => false,
+        'message' => 'Database connection failed.'
+    ]);
+    exit;
+}
+
 $stmt = $conn->prepare('SELECT UserID FROM Users WHERE Email = ? LIMIT 1');
 if (!$stmt) {
     http_response_code(500);
