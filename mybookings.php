@@ -52,8 +52,11 @@ if ($statusFilter === 'all') {
 $stmt->execute();
 $result = $stmt->get_result();
 
+// Include the shared header
+require_once __DIR__ . "/includes/header.php";
+?>
+
 <section class="my-bookings">
-require_once __DIR__. "/includes/header.php";?>
 
 <h2>My Bookings</h2>
 
@@ -171,5 +174,7 @@ require_once __DIR__. "/includes/header.php";?>
     <?php endif; ?>
 
 </table>
+
 </section>
+
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
