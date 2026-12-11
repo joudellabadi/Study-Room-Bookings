@@ -381,19 +381,6 @@ nav a:hover {
 }
 
 
-/* My Bookings Page */
-.my-bookings {
-    text-align: center;
-    padding: 40px 20px;
-    background-color: white;
-    min-height: 400px;
-}
-
-.my-bookings h2 {
-    color: #176b50;
-    margin-bottom: 25px;
-}
-
 /* Booking Status Filter */
 .filter-form {
     margin-bottom: 25px;
@@ -422,59 +409,6 @@ nav a:hover {
 
 .filter-form button:hover {
     background-color: #104d39;
-}
-
-/* My Bookings Table */
-.my-bookings table {
-    width: 95%;
-    margin: auto;
-    border-collapse: collapse;
-    background-color: #eaf2ef;
-}
-
-.my-bookings th,
-.my-bookings td {
-    border: 1px solid #176b50;
-    padding: 12px;
-    text-align: center;
-}
-
-.my-bookings th {
-    background-color: #176b50;
-    color: white;
-}
-
-.my-bookings tr:hover {
-    background-color: #d5e3dc;
-}
-
-/* Actions */
-.my-bookings a {
-    color: #176b50;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.my-bookings a:hover {
-    text-decoration: underline;
-}
-
-.my-bookings td form {
-    display: inline-block;
-    margin: 5px;
-}
-
-.my-bookings td button {
-    background-color: #a12622;
-    color: white;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.my-bookings td button:hover {
-    background-color: #7d1c19;
 }
 
 /*  cancel button */

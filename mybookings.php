@@ -56,7 +56,7 @@ $result = $stmt->get_result();
 require_once __DIR__ . "/includes/header.php";
 ?>
 
-<section class="my-bookings">
+<section class="table-section">
 
 <h2>My Bookings</h2>
 
