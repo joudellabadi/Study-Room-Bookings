@@ -32,6 +32,7 @@ require_once __DIR__ . '/session.php';
         <a href="mybookings.php">My Bookings</a>
         <a href="login.php">Login</a>
         <a href="signup.php">Sign Up</a>
+        <a href="logout.php">Logout</a>
     </nav>
 
     <main>
